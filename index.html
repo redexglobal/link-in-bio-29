@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Link na Bio que Vende — demonstração Kairos Digital</title>
+<meta name="description" content="Página de link na bio profissional: WhatsApp, cardápio, ofertas, horários e como chegar num só lugar. Esta página é uma demonstração viva do produto Kairos Digital.">
+<meta name="theme-color" content="#040C91">
+<meta property="og:title" content="Supermercado Trevizo — todos os links">
+<meta property="og:description" content="Tele entrega, como chegar, Instagram, Facebook e apresentação institucional.">
+<meta property="og:image" content="img/logo.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/logo.jpg">
+<link rel="apple-touch-icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+<style>
+  body{background:#020657}
+  /* fundo vivo: dois halos que respiram, sem imagem pesada */
+  .fundo{position:fixed;inset:0;z-index:0;overflow:hidden;background:
+    radial-gradient(1200px 700px at 15% -5%, #1B29D6 0%, transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgba(231,30,26,.55) 0%, transparent 60%),
+    linear-gradient(180deg,#040C91 0%,#020657 55%,#01043B 100%)}
+  .fundo span{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;animation:flutua 14s ease-in-out infinite}
+  .fundo span:nth-child(1){width:340px;height:340px;background:#E71E1A;top:-60px;right:-80px}
+  .fundo span:nth-child(2){width:420px;height:420px;background:#1B29D6;bottom:-120px;left:-120px;animation-delay:-6s}
+  @keyframes flutua{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,32px,0) scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){.fundo span{animation:none}}
+
+  .folha{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:38px 18px 60px}
+  .topo{text-align:center;color:#fff}
+  .selo{width:118px;height:118px;margin:0 auto 16px;border-radius:32px;overflow:hidden;
+    border:3px solid rgba(255,255,255,.65);box-shadow:0 20px 50px -18px rgba(0,0,0,.8);background:#fff}
+  .selo img{width:100%;height:100%;object-fit:cover}
+  h1{margin:0;font-size:29px;font-weight:900;letter-spacing:-.02em}
+  .arroba{margin:4px 0 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.62)}
+  .lema{margin:12px auto 0;max-width:34ch;font-size:15px;color:rgba(255,255,255,.86)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+  .chip{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);
+    border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:600;
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;transition:background .2s,transform .2s}
+  .chip:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+
+  /* atalhos redondos */
+  .atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 6px}
+  .atalho{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;
+    color:rgba(255,255,255,.9);font-size:11.5px;font-weight:700;text-align:center}
+  .atalho i{display:grid;place-items:center;width:56px;height:56px;border-radius:19px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);
+    transition:transform .2s,background .2s,box-shadow .2s}
+  .atalho:hover i{transform:translateY(-3px) scale(1.04);background:rgba(255,255,255,.24);
+    box-shadow:0 14px 28px -14px #000}
+  .atalho svg{width:25px;height:25px}
+
+  /* botões-link */
+  .links{display:grid;gap:12px;margin-top:22px}
+  .link{position:relative;display:flex;align-items:center;gap:14px;overflow:hidden;
+    background:rgba(255,255,255,.97);border-radius:18px;padding:15px 16px;text-decoration:none;
+    color:var(--texto);box-shadow:0 12px 28px -18px #000;transition:transform .2s,box-shadow .2s}
+  .link:hover{transform:translateY(-3px);box-shadow:0 22px 40px -20px #000}
+  .link::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+    transform:translateX(-120%);transition:transform .7s}
+  .link:hover::after{transform:translateX(120%)}
+  .link .ic{width:44px;height:44px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;color:#fff}
+  .link .ic svg{width:22px;height:22px}
+  .link b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .link small{display:block;font-size:12.5px;color:var(--suave);font-weight:500}
+  .link .seta{margin-left:auto;color:var(--suave);flex:0 0 auto}
+  .destaque{background:linear-gradient(120deg,#E71E1A,#FF5A2E);color:#fff}
+  .destaque small{color:rgba(255,255,255,.85)}
+  .destaque .seta,.destaque .ic{color:#fff}
+  .destaque .ic{background:rgba(255,255,255,.2)}
+  .tag{position:absolute;top:-1px;right:14px;background:#111;color:#fff;font-size:10px;
+    font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:0 0 8px 8px}
+
+  /* setores */
+  .setores{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}
+  .setor{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:14px;
+    padding:12px 8px;text-align:center;color:#fff;font-size:12px;font-weight:700}
+  .setor span{display:block;font-size:21px;margin-bottom:3px}
+
+  /* galeria */
+  .grade-fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .grade-fotos img{aspect-ratio:1;object-fit:cover;border-radius:14px;
+    border:1px solid rgba(255,255,255,.2);transition:transform .25s,filter .25s}
+  .grade-fotos img:hover{transform:scale(1.04);filter:brightness(1.08)}
+
+  .bloco{margin-top:26px;color:#fff}
+  .bloco h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(255,255,255,.55);margin:0 0 10px;font-weight:800}
+  .horarios{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+    border-radius:18px;padding:6px 16px}
+  .horarios div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;font-size:14px;
+    border-bottom:1px solid rgba(255,255,255,.1)}
+  .horarios div:last-child{border:0}
+  .horarios b{font-weight:800}
+  .pe{margin-top:34px;text-align:center;color:rgba(255,255,255,.5);font-size:12px;line-height:1.7}
+  .pe a{color:rgba(255,255,255,.8)}
+</style>
+</head>
+<body>
+<div class="fundo" aria-hidden="true"><span></span><span></span></div>
+
+<main class="folha">
+  <a class="link destaque rev" href="#produto" style="margin-bottom:4px;">
+    <span class="tag">PRODUTO KAIROS</span>
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+    <span><b>Esta página é o produto</b><small>Link na bio que vende — a partir de R$ 150 · <a href="#produto" style="color:inherit;">ver planos</a></small></span>
+    <span class="seta">↓</span>
+  </a>
+  <header class="topo rev">
+    <div class="selo"><img src="img/logo.jpg" alt="Logotipo do Supermercado Trevizo — 27 anos"></div>
+    <h1>Supermercado Trevizo</h1>
+    <p class="arroba">@supermercadotrevizo · Goiânia&nbsp;/&nbsp;GO</p>
+    <p class="pill" data-status style="margin:14px auto 0;background:rgba(255,255,255,.14);color:#fff"></p>
+    <p class="lema">Onde qualidade e conveniência se encontram.<br><b>Da nossa família, para a sua.</b></p>
+    <div class="chips">
+      <span class="chip" data-copiar="Av. Sucuri, 1756 - St. Jaó, Goiânia - GO, 74674-010" data-copiar-msg="Endereço copiado">📍 Av. Sucuri, 1756 · St. Jaó</span>
+      <span class="chip" data-copiar="(62) 98267-5392" data-copiar-msg="Telefone copiado">📞 (62) 98267-5392</span>
+      <span class="chip" data-compartilhar="Supermercado Trevizo — Goiânia/GO">↗ Compartilhar</span>
+    </div>
+  </header>
+
+  <!-- atalhos rápidos -->
+  <nav class="atalhos rev" aria-label="Atalhos">
+    <a class="atalho" href="https://wa.me/5562982675392?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20no%20delivery%20do%20Trevizo" target="_blank" rel="noopener">
+      <i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1112 20zm4.5-5.9c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-.9 2.2-.1 3.6a10 10 0 004 3.9c1.6.7 2.6.6 3.4.4.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1z"/></svg></i>
+      Tele entrega
+    </a>
+    <a class="atalho" href="https://www.google.com/maps/search/?api=1&query=Av.%20Sucuri%2C%201756%20-%20St.%20Ja%C3%B3%2C%20Goi%C3%A2nia%20-%20GO%2C%2074674-010" target="_blank" rel="noopener">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></i>
+      Como chegar
+    </a>
+    <a class="atalho" href="https://www.instagram.com/supermercadotrevizo" target="_blank" rel="noopener">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></i>
+      Instagram
+    </a>
+    <a class="atalho" href="tel:+5562982675392">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5c0-.6.4-1 1-1h2.4c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.4 1l-1.6 1a12 12 0 006 6l1-1.6c.2-.3.6-.5 1-.4l3 .8c.5.1.8.5.8 1V19c0 .6-.4 1-1 1A15 15 0 014 5z"/></svg></i>
+      Ligar
+    </a>
+  </nav>
+
+  <!-- links principais -->
+  <section class="links" aria-label="Links">
+    <a class="link destaque rev" href="https://wa.me/5562982675392?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20no%20delivery%20do%20Trevizo" target="_blank" rel="noopener">
+      <span class="tag">MAIS USADO</span>
+      <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm4.5 12.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-.9 2.2-.1 3.6a10 10 0 004 3.9c1.6.7 2.6.6 3.4.4.5-.1 1.4-.6 1.6-1.2.2-.6.2-1 .1-1.1z"/></svg></span>
+      <span><b>Tele entrega no WhatsApp</b><small>Padaria, açougue, hortifruti e mais — entregue repidinho</small></span>
+      <span class="seta">→</span>
+    </a>
+
+    <a class="link rev" href="https://www.google.com/maps/search/?api=1&query=Av.%20Sucuri%2C%201756%20-%20St.%20Ja%C3%B3%2C%20Goi%C3%A2nia%20-%20GO%2C%2074674-010" target="_blank" rel="noopener">
+      <span class="ic" style="background:linear-gradient(120deg,#040C91,#1B29D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+      <span><b>Como chegar</b><small>Av. Sucuri, 1756 — St. Jaó, Goiânia/GO · 74674-010</small></span>
+      <span class="seta">→</span>
+    </a>
+
+    <a class="link rev" href="https://www.instagram.com/supermercadotrevizo" target="_blank" rel="noopener">
+      <span class="ic" style="background:linear-gradient(120deg,#F58529,#DD2A7B 55%,#8134AF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+      <span><b>Instagram</b><small>@supermercadotrevizo — ofertas da semana e bastidores</small></span>
+      <span class="seta">→</span>
+    </a>
+
+    <a class="link rev" href="https://web.facebook.com/profile.php?id=61557780943288" target="_blank" rel="noopener">
+      <span class="ic" style="background:linear-gradient(120deg,#1877F2,#0B5BC4)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V5.5h-2.6C11.9 5.5 11 7 11 9v1.5H8.5V14H11v6h3v-6h2.6l.4-3.5H14V9.6c0-.4.2-.6.6-.6z"/></svg></span>
+      <span><b>Facebook</b><small>Novidades, campanhas e datas especiais</small></span>
+      <span class="seta">→</span>
+    </a>
+
+    <a class="link rev" href="site.html">
+      <span class="ic" style="background:linear-gradient(120deg,#0F172A,#334155)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></svg></span>
+      <span><b>Site do Trevizo</b><small>Setores, delivery, horários, mapa e contato</small></span>
+      <span class="seta">→</span>
+    </a>
+
+    <a class="link rev" href="apresentacao.html">
+      <span class="ic" style="background:linear-gradient(120deg,#E71E1A,#8A0B08)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v11H4z"/><path d="M12 15v5M8 20h8M8 11l2.5-2.5L13 11l3-3.5"/></svg></span>
+      <span><b>Apresentação institucional</b><small>Para empresas, fornecedores e parcerias · pronto para enviar</small></span>
+      <span class="seta">→</span>
+    </a>
+
+    <a class="link rev" href="tel:+5562982675392">
+      <span class="ic" style="background:linear-gradient(120deg,#16A34A,#0E7A38)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5c0-.6.4-1 1-1h2.4c.5 0 .9.3 1 .8l.8 3c.1.4 0 .8-.4 1l-1.6 1a12 12 0 006 6l1-1.6c.2-.3.6-.5 1-.4l3 .8c.5.1.8.5.8 1V19c0 .6-.4 1-1 1A15 15 0 014 5z"/></svg></span>
+      <span><b>Falar por telefone</b><small>(62) 98267-5392 — atendimento no horário da loja</small></span>
+      <span class="seta">→</span>
+    </a>
+  </section>
+
+  <!-- setores -->
+  <section class="bloco rev">
+    <h2>O que você encontra</h2>
+    <div class="setores">
+      <div class="setor"><span>🥖</span>Padaria</div>
+      <div class="setor"><span>🥩</span>Açougue</div>
+      <div class="setor"><span>🥬</span>Hortifruti</div>
+      <div class="setor"><span>🛒</span>Mercearia</div>
+      <div class="setor"><span>🧴</span>Limpeza</div>
+      <div class="setor"><span>🥤</span>Bebidas</div>
+    </div>
+  </section>
+
+  <!-- fotos -->
+  <section class="bloco rev">
+    <h2>Direto das nossas gôndolas</h2>
+    <div class="grade-fotos">
+      <img src="img/picanha.jpg"        alt="Picanha do açougue Trevizo"        data-foto="img/picanha.jpg"        data-legenda="Picanha — açougue Trevizo" loading="lazy">
+      <img src="img/costela.jpg"        alt="Costela bovina"                    data-foto="img/costela.jpg"        data-legenda="Costela bovina" loading="lazy">
+      <img src="img/carne-primeira.jpg" alt="Carne de primeira"                 data-foto="img/carne-primeira.jpg" data-legenda="Carnes de primeira" loading="lazy">
+      <img src="img/frango.jpg"         alt="Frango"                            data-foto="img/frango.jpg"         data-legenda="Frango fresquinho" loading="lazy">
+      <img src="img/linguica.jpg"       alt="Linguiça"                          data-foto="img/linguica.jpg"       data-legenda="Linguiça artesanal" loading="lazy">
+      <img src="img/produto4.jpg"       alt="Delivery Trevizo"                  data-foto="img/produto4.jpg"       data-legenda="Peça no delivery — entregue repidinho" loading="lazy">
+    </div>
+  </section>
+
+  <!-- horários -->
+  <section class="bloco rev">
+    <h2>Horário de funcionamento</h2>
+    <div class="horarios">
+      <div><span>Segunda a sábado</span><b>6h às 21h30</b></div>
+      <div><span>Domingo</span><b>6h30 às 14h20</b></div>
+      <div><span>Agora</span><b data-hoje style="color:#8FF0BF">—</b></div>
+    </div>
+  </section>
+
+  <!-- O produto -->
+  <section class="bloco rev" id="produto">
+    <h2>O produto · Link na bio que vende</h2>
+    <p style="font-size:14px;line-height:1.7;color:rgba(255,255,255,.86);margin:0 0 14px;">Seu perfil tem gente entrando e nada pra clicar além de uma URL morta. O Link na Bio Kairos reúne num lugar só o que o cliente mais procura: pedir no WhatsApp, ver o cardápio e as ofertas, conferir horário e chegar até você — com a sua cara, carregando rápido no 4G.</p>
+    <div class="links" style="margin-top:0;">
+      <a class="link rev" href="https://wa.me/5562984924326?text=Quero+Link+na+Bio+Essencial." target="_blank" rel="noopener">
+        <span class="ic" style="background:linear-gradient(120deg,#0F172A,#334155)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></span>
+        <span><b>Essencial — R$ 150</b><small>Links, horários, como chegar e botão de WhatsApp · entrega em 3 dias</small></span>
+        <span class="seta">→</span>
+      </a>
+      <a class="link rev" href="https://wa.me/5562984924326?text=Quero+Link+na+Bio+Neg%C3%B3cio." target="_blank" rel="noopener">
+        <span class="ic" style="background:linear-gradient(120deg,#040C91,#1B29D6)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h10M7 12h10M7 16h6"/></svg></span>
+        <span><b>Negócio — R$ 290</b><small>Essencial + cardápio/ofertas da semana + galeria de fotos + apresentação · entrega em 5 dias</small></span>
+        <span class="seta">→</span>
+      </a>
+      <a class="link rev" href="https://wa.me/5562984924326?text=Quero+Link+na+Bio+Completo." target="_blank" rel="noopener">
+        <span class="ic" style="background:linear-gradient(120deg,#E71E1A,#FF5A2E)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></span>
+        <span><b>Completo — R$ 490</b><small>Negócio + painel mensal de ofertas que a gente atualiza pra você + site institucional</small></span>
+        <span class="seta">→</span>
+      </a>
+    </div>
+    <p style="font-size:12.5px;color:rgba(255,255,255,.6);margin-top:12px;">Atualização mensal avulsa: R$ 49/mês. Sem mensalidade obrigatória.</p>
+  </section>
+
+  <footer class="pe">
+    <p><b style="color:#fff">Supermercado Trevizo</b> · 27 anos em Goiânia<br>
+    Av. Sucuri, 1756 — St. Jaó · Goiânia/GO · CEP 74674-010</p>
+    <p><a href="apresentacao.html">Apresentação para empresas</a> · <a href="site.html">Site</a></p>
+    <p>Demonstração viva do produto <b>Link na Bio que Vende</b> · <a href="https://vertentes-kairos.vercel.app" target="_blank" rel="noopener">Kairos Digital →</a></p>
+  </footer>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="comum.js"></script>
+</body>
+</html>

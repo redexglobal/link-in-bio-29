@@ -1,0 +1,65 @@
+/* Sistema visual Trevizo — azul #040C91, vermelho #E71E1A, branco.
+   Um arquivo só, compartilhado pelas três páginas. */
+:root{
+  --azul:#040C91; --azul-claro:#1B29D6; --azul-escuro:#020657;
+  --vermelho:#E71E1A; --vermelho-escuro:#B00F0C;
+  --branco:#fff; --nevoa:#F4F6FF; --borda:rgba(4,12,145,.12);
+  --texto:#101322; --suave:#5A6078;
+  --raio:20px; --sombra:0 10px 30px -12px rgba(4,12,145,.35);
+  --container:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nevoa);color:var(--texto);
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+.container{width:100%;max-width:var(--container);margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* animações de entrada: revelam ao entrar na tela, sem biblioteca */
+.rev{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rev.vis{opacity:1;transform:none}
+/* aba aberta em segundo plano congela transições: entrega o estado final direto */
+html.sem-anim .rev{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){
+  .rev{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+  padding:6px 14px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.ponto{width:8px;height:8px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 0 0 currentColor;animation:pulso 2.2s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}70%{box-shadow:0 0 0 9px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border:0;cursor:pointer;font:inherit;font-weight:700;border-radius:14px;
+  padding:14px 22px;text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-verm{background:var(--vermelho);color:#fff;box-shadow:0 10px 24px -10px rgba(231,30,26,.8)}
+.btn-azul{background:var(--azul);color:#fff;box-shadow:0 10px 24px -10px rgba(4,12,145,.8)}
+.btn-linha{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-linha:hover{background:rgba(255,255,255,.12)}
+
+/* toast do "copiar" */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:var(--texto);color:#fff;padding:11px 18px;border-radius:12px;
+  font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:90}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── Galeria em tela cheia ── */
+#lightbox{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;
+  background:rgba(2,6,87,.94);backdrop-filter:blur(6px);padding:24px}
+#lightbox.on{display:flex}
+#lightbox figure{margin:0;max-width:min(920px,92vw);text-align:center}
+#lightbox img{max-height:76vh;width:auto;margin:0 auto;border-radius:16px;box-shadow:0 30px 70px -20px #000}
+#lightbox figcaption{color:#fff;margin-top:14px;font-size:14px;font-weight:600;opacity:.9}
+.lb-fechar{position:absolute;top:16px;right:18px;background:rgba(255,255,255,.12);color:#fff;
+  border:0;width:44px;height:44px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
+.lb-nav{background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;
+  font-size:30px;line-height:1;cursor:pointer;flex:0 0 auto;margin:0 6px}
+.lb-fechar:hover,.lb-nav:hover{background:rgba(255,255,255,.25)}
+@media (max-width:640px){.lb-nav{position:absolute;bottom:24px}.lb-ant{left:24px}.lb-prox{right:24px}}

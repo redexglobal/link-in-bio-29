@@ -1,0 +1,9 @@
+.DS_Store
+.vercel
+.env*
+!.env.example
+!.env.exemplo
+!.env.sample
+*.pem
+*.key
+id_rsa
